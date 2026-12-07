@@ -2,9 +2,11 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import api from "./api";
+
 import Login from "./components/Login";
 import Dashboard from "./pages/Dashboard";
 import Manage from "./pages/Manage";
+import OrderSuccess from "./pages/OrderSuccess";
 
 function App() {
     const [user, setUser] = useState(null);
@@ -24,7 +26,9 @@ function App() {
             .finally(() => setLoading(false));
     }, []);
 
-    if (loading) return <p className="loading">Loading QuickKart...</p>;
+    if (loading) {
+        return <p className="loading">Loading QuickKart...</p>;
+    }
 
     return (
         <Routes>
@@ -34,6 +38,10 @@ function App() {
 
             <Route path="/dashboard" element={
                 user ? <Dashboard user={user} /> : <Navigate to="/" />
+            } />
+
+            <Route path="/order-success" element={
+                user ? <OrderSuccess user={user} /> : <Navigate to="/" />
             } />
 
             <Route path="/manage" element={
