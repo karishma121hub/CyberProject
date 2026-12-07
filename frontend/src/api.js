@@ -1,5 +1,5 @@
 
-const DEMO_MODE = true;
+const DEMO_MODE = false;
 
 const sampleProducts = [
   { productId: "P101", name: "Fresh Apples", category: "Fruits", price: 120, stock: 20, imageUrl: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400" },
@@ -275,7 +275,7 @@ async function demoRequest(method, url, body = {}) {
 import axios from "axios";
 
 const realApi = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+  baseURL: import.meta.env.VITE_API_URL || "https://isy5y4g27k.execute-api.eu-north-1.amazonaws.com"
 });
 
 realApi.interceptors.request.use(config => {
